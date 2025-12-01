@@ -62,7 +62,7 @@ async def on_ready():
     """Événement déclenché quand le bot est prêt"""
     print(f' Bot connecté en tant que {bot.user}')
     charger_donnees()
-
+# ÉVÉNEMENT DE MESSAGE
 @bot.event
 async def on_message(message):
     if message.author == bot.user:
@@ -74,14 +74,17 @@ async def on_message(message):
         nombre = int(contenu.strip())
         await message.channel.send(str(nombre + 1))
         return
-
+# Enregistrement des commandes dans l'historique
     if contenu.startswith('!'):
-        historique.ajouter_commande(
-            message.author.id,
-            contenu,
-            datetime.now().isoformat()
-        )
-        sauvegarder_donnees()
+        # Ne pas enregistrer la commande !derniere dans l'historique
+        commande_prefixe = contenu.split()[0].lower()
+        if commande_prefixe != '!derniere':
+            historique.ajouter_commande(
+                message.author.id,
+                contenu,
+                datetime.now().isoformat()
+            )
+            sauvegarder_donnees()
 
     if "quoi" in contenu.lower().strip():
         await message.channel.send("feur")
