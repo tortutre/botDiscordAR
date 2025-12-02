@@ -1,5 +1,21 @@
 {
-  "historique": [],
+  "historique": [
+    {
+      "user_id": 453957695586959373,
+      "command": "!conversation",
+      "timestamp": "2025-12-02T16:20:23.130863"
+    },
+    {
+      "user_id": 453957695586959373,
+      "command": "!pfc feuille",
+      "timestamp": "2025-12-02T16:20:05.926579"
+    },
+    {
+      "user_id": 453957695586959373,
+      "command": "!commandes",
+      "timestamp": "2025-12-02T16:19:46.502656"
+    }
+  ],
   "sessions_actives": {},
-  "timestamp": "2025-12-01T20:59:03.295115"
+  "timestamp": "2025-12-02T16:20:32.408068"
 }
